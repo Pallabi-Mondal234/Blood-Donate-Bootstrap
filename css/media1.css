@@ -1,0 +1,143 @@
+@media screen and (max-width: 1400px) {
+  * {
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  * {
+    font-size: 14px;
+  }
+
+  .facility__content {
+    min-width: 35vw;
+  }
+}
+
+@media screen and (max-width: 991px) {
+
+  * {
+    font-size: 14px;
+  }
+
+  .secondary-header-top {
+    background-color: var(--red);
+    display: none;
+  }
+
+  .search-toggle {
+    display: flex;
+  }
+
+  .secondary-header-top.active {
+    display: flex;
+  }
+
+  .header__socials {
+    gap: 2rem;
+    background-color: var(--black);
+  }
+
+  .header__socials::after {
+    background-color: var(--black);
+  }
+
+  h1 {
+    max-width: 50vw;
+  }
+
+  .donar-guidance {
+    padding: 15rem 0;
+  }
+
+  .facility__content {
+    min-width: 100%;
+    margin: 0 auto;
+  }
+
+  .facility__content span {
+    margin: 0 auto;
+  }
+
+  .facility__list {
+    gap: 6rem !important;
+  }
+
+}
+
+@media screen and (max-width: 782px) {
+  * {
+    font-size: 12px;
+  }
+
+  .video-link {
+    padding-bottom: 3rem !important;
+  }
+
+  .hero__content i {
+    padding: 2rem;
+  }
+
+  .news-content {
+    gap: 1rem !important;
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  * {
+    font-size: 12px;
+  }
+
+  .appoint-wrapper-section {
+    transform: translateY(-5%);
+    gap: 2rem;
+  }
+
+  .team-member {
+    padding: 71rem 0 5rem 0;
+  }
+
+  .social-links li a {
+    padding: 1.5rem;
+  }
+
+  .social-links li a i {
+    font-size: 1.4rem;
+  }
+
+  .join__content {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 575px) {
+  * {
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 530px) {
+  * {
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 492px) {
+  * {
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  * {
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 376px) {
+  * {
+    font-size: 10px;
+  }
+
+}
