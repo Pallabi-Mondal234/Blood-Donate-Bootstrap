@@ -1,6 +1,8 @@
 $(document).ready(function () {
-  $('.search-toggle').on('click', function () {
-    $('.secondary-header-top').toggleClass('active')
+  $('.navbar-toggle').on('click', function () {
+    $('.secondary-header-top').toggleClass('active');
+    $('.nav-menu').toggleClass('active');
+    $('.navbar-toggle').toggleClass('active');
   });
   $('.slider').slick({
     slidesToShow: 2,

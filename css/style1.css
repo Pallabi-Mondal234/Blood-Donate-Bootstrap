@@ -55,20 +55,20 @@ span {
 }
 
 h1 {
-  max-width: 40vw;
-  font-size: 4.7rem;
+  max-width: 70%;
+  font-size: clamp(2.2rem, 4vw + 2rem, 4.7rem);
   font-weight: 700;
 }
 
 h2 {
-  font-size: 2.5rem;
+  font-size: clamp(2.2rem, 2vw + 2rem, 2.6rem);
   font-weight: 700;
   padding: 1rem 0;
 }
 
 h3 {
   font-weight: 600;
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 2vw + 1.2rem, 1.6rem);
 }
 
 h4 {
@@ -77,6 +77,10 @@ h4 {
 
 h5 {
   font-size: 1rem;
+}
+
+p {
+  color: var(--grey);
 }
 
 .button {
@@ -105,10 +109,13 @@ h5 {
   gap: 2rem;
 }
 
+.text-white {
+  color: var(--white);
+}
+
 /* Header styling */
 .secondary-header-top {
   background-color: var(--black);
-  transition: height 0.5s ease-in-out, opacity 0.5s ease-in-out;
 }
 
 .secondary-header__contact li a i {
@@ -143,13 +150,18 @@ h5 {
   right: -50%;
   min-width: 1px;
   height: 100%;
-  background-color: var(--white)f;
+  background-color: var(--white);
 }
 
 .header__socials,
 .social-links {
   position: relative;
   z-index: 10;
+}
+
+.secondary-header__contact li a:hover {
+  color: var(--red);
+  transition: 0.3s;
 }
 
 .header__socials p {
@@ -187,18 +199,17 @@ h5 {
 
 .secondary-header-top.active {
   display: flex;
+  transition: 0.3s ease-in-out;
 }
 
 .primary-header {
   position: relative;
 }
 
-.search-toggle {
-  display: none;
-}
-
-.search-toggle i {
-  font-size: 1.2rem;
+.dropdown-toggle::after {
+  display: none !important;
+  content: none !important;
+  border: none !important;
 }
 
 .navbar {
@@ -208,35 +219,72 @@ h5 {
 .navbar-brand {
   background-color: var(--red);
   font-size: 3rem;
-  font-weight: 500;
+  font-weight: 700;
   position: relative;
   color: var(--white);
   box-shadow: 0 0 0 1000vmax var(--red);
   clip-path: inset(0 0 0 -1000vmax);
-  width: 170px;
+  width: 216px;
+  margin-right: 0;
 }
 
 .nav-link {
   color: var(--black);
   font-weight: 500;
-  padding: 0 1.5rem !important;
+  padding: 0 1rem !important;
+}
+
+.nav-link.active,
+.nav-link.active i {
+  color: var(--red) !important;
 }
 
 .nav-link:last-child {
   padding-left: 0;
 }
 
-.nav-link:hover {
-  color: var(--red);
+.nav-link:hover,
+.nav-link:focus,
+.nav-link:hover i,
+.nav-link:focus i {
+  color: var(--red) !important;
+}
+
+.nav-item.dropdown i {
+  color: var(--black);
+  vertical-align: middle;
+  margin-left: 0.2rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block;
+  transition: 0.3s;
+}
+
+.navbar-toggle {
+  background: transparent;
+  cursor: pointer;
+  padding: 1rem;
+  display: none;
+}
+
+.navbar-toggle .bar {
+  display: block;
+  margin: 4px;
+  background: black;
+  height: 2px;
+  width: 32px;
+  transition: all 0.3s ease;
 }
 
 /* Hero section style */
 .hero {
-  background: url("../images/hero-five.jpg");
+  background: linear-gradient(rgb(255 255 255 / 48%), rgb(255 255 255 / 39%)), url("../images/hero-five.jpg");
   background-size: cover;
   background-position: center;
   min-height: 880px;
-  background-attachment: scroll;
 }
 
 .hero__content {
@@ -244,8 +292,7 @@ h5 {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  position: absolute;
-  padding: 10rem 0;
+  padding-top: 5rem;
 }
 
 .hero__content p {
@@ -267,21 +314,22 @@ h5 {
   content: "";
   position: absolute;
   background-color: red;
-  height: 65px;
-  width: 70px;
+  height: 80px;
+  width: 76px;
   top: 0;
   left: 0;
   z-index: 1;
 }
 
 .hero__content i {
-  color: var(--white)f;
-  padding: 1rem 1.2rem;
+  color: var(--white);
+  padding: 22px 24px;
   background-color: var(--red);
   z-index: 2;
   position: relative;
   margin-left: 7px;
-  margin-top: 4px;
+  margin-top: 9px;
+  font-size: 20px;
 }
 
 /* Donation Styles */
@@ -347,17 +395,23 @@ h5 {
 .donar-guidance__card:hover {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   transform: translateY(2%);
+  transition: 0.3s;
 }
 
 .donar-guidance__card:hover .button,
 .donar-guidance__card:hover .card-icon {
   background-color: var(--red);
-  transition: 0.3s ease-in-out;
+  transition: 0.3s;
 }
 
 /* facility styles */
-.facility__content {
-  max-width: 25vw;
+.facility-heading {
+  font-size: clamp(1.8rem, 2vw + 1.2rem, 3.8rem);
+  max-width: 90%;
+}
+
+.facility__content p {
+  max-width: 90%;
 }
 
 /* Acheivement styles */
@@ -416,7 +470,7 @@ h5 {
 
 .rotate {
   position: absolute;
-  top: -16%;
+  top: -18%;
   left: 45%;
   background-color: var(--red);
   color: var(--white);
@@ -440,10 +494,12 @@ h5 {
   flex-direction: column;
   justify-content: center;
   height: 100%;
+  padding: 0 1.8rem;
 }
 
 .slider__card__content p:first-child {
-  font-size: 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .slider__card__content .contact__wrapper__details li a {
@@ -491,7 +547,7 @@ h5 {
   color: var(--white);
 }
 
-.slider__card__post:hover .overlay {
+.slider__card__wrapper:hover .overlay {
   opacity: 1;
 }
 
@@ -503,7 +559,6 @@ h5 {
 .testimonial__card__content {
   position: relative;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease box-shadow 0.3s ease;
 }
 
 .testimonial__card__content::before {
@@ -520,7 +575,8 @@ h5 {
 }
 
 .testimonial__card__content:hover {
-  transform: translateY(2%);
+  transform: translateY(-4%);
+  transition: all 0.2s ease-in-out;
 }
 
 .client-section {
@@ -535,7 +591,6 @@ h5 {
 }
 
 .client-section p {
-  color: var(--grey);
   margin-bottom: 0;
 }
 
@@ -601,7 +656,8 @@ input,
 }
 
 .appointment-form textarea {
-  min-height: 10rem;
+  max-height: 224px;
+  height: 224px;
 }
 
 button {
@@ -627,6 +683,7 @@ button {
 .member-card:hover {
   box-shadow: 0 5px 40px #0000001f;
   transform: translateY(-8px) scale(1.02);
+  transition: all 0.3s ease;
 }
 
 .member-card:hover .overlay {
@@ -664,6 +721,10 @@ button {
   color: var(--black);
 }
 
+.news__content .read-more i {
+  color: var(--black);
+}
+
 .news__content .contact__wrapper__details a {
   font-size: 1rem;
   color: var(--red);
@@ -675,6 +736,15 @@ button {
   text-align: left;
   padding: 1rem;
   background-color: var(--white);
+}
+
+.news__content .contact__wrapper__details {
+  padding-left: 0;
+}
+
+.news-wrapper__card:hover {
+  transform: translateY(-2%);
+  transition: all 0.3s ease-in-out;
 }
 
 /* join section styles */
@@ -705,8 +775,8 @@ footer {
   padding: 2rem 0;
 }
 
-.footer__top {
-  border-bottom: 1px solid var(--grey);
+.footer__bottom {
+  border-top: 1px solid var(--grey);
 }
 
 footer span {
@@ -726,14 +796,18 @@ footer h5 {
   font-size: 1.2rem;
 }
 
+footer p {
+  color: var(--white);
+}
+
 footer ul li a {
-  font-size: 1.1rem;
+  font-size: 1rem;
   padding: 0.5rem 0;
 }
 
 footer ul li a:hover {
   color: var(--red);
-  transform: translateY(2%);
+  transition: all 0.3s ease;
 }
 
 .news-info p {

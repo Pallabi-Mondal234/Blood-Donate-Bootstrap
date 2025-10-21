@@ -2,6 +2,7 @@
   * {
     font-size: 16px;
   }
+
 }
 
 @media screen and (max-width: 1200px) {
@@ -9,9 +10,6 @@
     font-size: 14px;
   }
 
-  .facility__content {
-    min-width: 35vw;
-  }
 }
 
 @media screen and (max-width: 991px) {
@@ -20,49 +18,107 @@
     font-size: 14px;
   }
 
-  .secondary-header-top {
-    background-color: var(--red);
-    display: none;
+  .hero {
+    min-height: 750px;
   }
 
-  .search-toggle {
-    display: flex;
+  .navbar-toggle {
+    display: block;
+    z-index: 12;
+    padding: 0;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    box-shadow: 0px 4px 3px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+    text-align: center;
+    transition: 0.3s ease-in-out;
+    animation: fadeIn 0.3s ease-in;
+    padding: 1.2rem;
+    border-top: 1px solid var(--grey);
+  }
+
+  .navbar-nav {
+    gap: 15px;
+  }
+
+  .nav-menu.active {
+    display: block;
+    animation: slideDown 0.5s ease forwards;
+  }
+
+  .navbar-brand {
+    width: 124px;
+  }
+
+  .secondary-header-top {
+    background-color: var(--black);
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 234px;
+    width: 100%;
+    z-index: 12;
+    text-align: center;
+    transition: 0.3s ease-in-out;
+    transform: translateX(100%);
+    transition: transform 0.5s ease;
   }
 
   .secondary-header-top.active {
-    display: flex;
+    animation: slideDown 0.5s ease forwards;
   }
 
-  .header__socials {
-    gap: 2rem;
-    background-color: var(--black);
+  .secondary-header__contact {
+    flex-direction: column;
+    background-color: black;
+  }
+
+  .secondary-header__contact {
+    gap: 0;
+  }
+
+  .secondary-header__contact li a {
+    padding: 1rem !important;
+  }
+
+  .navbar-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar-toggle.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .navbar-toggle.active .bar:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
   }
 
   .header__socials::after {
-    background-color: var(--black);
-  }
-
-  h1 {
-    max-width: 50vw;
+    right: 0;
   }
 
   .donar-guidance {
     padding: 15rem 0;
   }
 
-  .facility__content {
-    min-width: 100%;
-    margin: 0 auto;
-  }
 
-  .facility__content span {
-    margin: 0 auto;
-  }
+  @keyframes slideDown {
+    0% {
+      transform: translateY(-15px);
+      opacity: 0;
+    }
 
-  .facility__list {
-    gap: 6rem !important;
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
   }
-
 }
 
 @media screen and (max-width: 782px) {
@@ -70,12 +126,15 @@
     font-size: 12px;
   }
 
+  /* .hero {
+    min-height: 700px;
+  } */
   .video-link {
     padding-bottom: 3rem !important;
   }
 
-  .hero__content i {
-    padding: 2rem;
+  .facility__list {
+    gap: 6rem !important;
   }
 
   .news-content {
@@ -95,15 +154,7 @@
   }
 
   .team-member {
-    padding: 71rem 0 5rem 0;
-  }
-
-  .social-links li a {
-    padding: 1.5rem;
-  }
-
-  .social-links li a i {
-    font-size: 1.4rem;
+    padding: 76rem 0 5rem 0;
   }
 
   .join__content {
@@ -114,6 +165,10 @@
 @media screen and (max-width: 575px) {
   * {
     font-size: 10px;
+  }
+
+  .hero {
+    min-height: 600px;
   }
 }
 
@@ -139,5 +194,12 @@
   * {
     font-size: 10px;
   }
-
+  .contact__wrapper__details {
+    flex-direction: column;
+    gap: 0;
+  }
+  .rotate {
+        top: -13%;
+    left: 41%;
+  }
 }
